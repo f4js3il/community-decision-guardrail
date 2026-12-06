@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: community-decision-guardrail
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+server:
+  port: 12004
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG        # chat LLM calls (SimpleLoggerAdvisor)
+    org.springaicommunity.decision: DEBUG                    # judge verdicts per attempt, guardrail blocks
+    org.springframework.ai.openai.OpenAiDecisionModel: TRACE # one line per DecisionModel call (guardrails + judge)
